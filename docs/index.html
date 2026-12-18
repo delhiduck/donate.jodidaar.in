@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a148c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Donate · Jodidaar Youth Foundation (Section 80G)</title>
+  <meta name="description" content="Support Jodidaar Youth Foundation's intergenerational community work. Donations in India are eligible for Section 80G tax benefits.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Jodidaar donation home">
+        <img class="brand-logo" src="assets/jodidaar-mark.webp" alt="" width="512" height="438">
+        <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Donation site navigation">
+        <a href="https://jodidaar.in/" rel="noopener">Foundation home</a>
+        <a href="#donate">Donate</a>
+        <a href="#tax-benefit">80G &amp; tax</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Donations · Section 80G</span>
+      <h1>Generations, together.</h1>
+      <p>Your donation supports young people and senior citizens building caring, confident and connected communities across India.</p>
+      <p class="field-hint" style="color:#f0e6f6">The Foundation is a Section 8 non-profit company (CIN U88900UP2025NPL229680). Donations from donors in India are eligible for Section 80G tax benefits.</p>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <div class="container">
+
+      <div id="site-notice" class="notice" hidden></div>
+
+      <section class="card" id="tax-benefit">
+        <h2>Section 80G tax benefit</h2>
+        <p>The Foundation has received clearances from the Government of India tax authorities for tax benefits to donors under Section 80G of the Income-tax Act, 1961.</p>
+        <div id="urn-block" class="bank-block" hidden>
+          <div><strong>80G Unique Registration Number (URN):</strong> <span id="urn-value">—</span></div>
+          <div class="field-hint">Please quote this URN and your donation receipt number when claiming your 80G deduction. Tax benefits are subject to the provisions of the Income-tax Act and the rules in force.</div>
+        </div>
+        <p class="field-hint">A receipt is issued after your donation is verified and reconciled against our bank account. The receipt shows your name, PAN (masked), address, amount, date, payment reference and the Foundation's 80G details.</p>
+      </section>
+
+      <section class="card" id="donate">
+        <h2>Make a donation</h2>
+        <p class="field-hint">Fields marked * are required. Your PAN is needed only for the 80G receipt and is stored encrypted.</p>
+
+        <form id="donate-form" class="jd-form" novalidate>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="donor_type">I am donating as *</label>
+              <select id="donor_type" name="donor_type" required>
+                <option value="individual">An individual</option>
+                <option value="company">A company</option>
+                <option value="trust">A trust / society</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="donor_name">Full name (as on PAN) *</label>
+              <input id="donor_name" name="donor_name" required autocomplete="name" maxlength="200">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="pan">PAN (Permanent Account Number) *</label>
+            <input id="pan" name="pan" required maxlength="10" style="text-transform:uppercase"
+                   placeholder="ABCDE1234F" autocomplete="off" spellcheck="false">
+            <span class="field-hint">Required for the 80G receipt. Stored encrypted; only the last 4 characters are ever displayed.</span>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="address_line1">Address line 1 *</label>
+              <input id="address_line1" name="address_line1" required autocomplete="address-line1" maxlength="200">
+            </div>
+            <div class="field-group">
+              <label for="address_line2">Address line 2</label>
+              <input id="address_line2" name="address_line2" autocomplete="address-line2" maxlength="200">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="city">City / town *</label>
+              <input id="city" name="city" required autocomplete="address-level2" maxlength="100">
+            </div>
+            <div class="field-group">
+              <label for="state_region">State *</label>
+              <input id="state_region" name="state_region" required autocomplete="address-level1" maxlength="100">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="pincode">PIN code *</label>
+              <input id="pincode" name="pincode" required inputmode="numeric" maxlength="10" autocomplete="postal-code">
+            </div>
+            <div class="field-group">
+              <label for="country">Country *</label>
+              <select id="country" name="country" required>
+                <option value="India" selected>India</option>
+                <option value="other">Outside India</option>
+              </select>
+              <span class="field-hint">Donations from outside India need prior Government permission — please contact us before transferring.</span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" required autocomplete="email" maxlength="160">
+            </div>
+            <div class="field-group">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98XXXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="amount_inr">Donation amount (INR) *</label>
+              <input id="amount_inr" name="amount_inr" type="number" min="100" step="1" required inputmode="numeric">
+            </div>
+            <div class="field-group">
+              <label for="purpose">I would like to support *</label>
+              <select id="purpose" name="purpose" required>
+                <option value="general_fund">Wherever it is needed most</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="message">Message to the team (optional)</label>
+            <textarea id="message" name="message" maxlength="1000"></textarea>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="consent_data" required>
+            <span>I consent to Jodidaar Youth Foundation storing my name, PAN, address and contact details to issue my 80G receipt and maintain statutory donation records. *</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="consent_accuracy" required>
+            <span>I confirm the details above are accurate and relate to me (or the entity I represent). *</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="consent_resident" required>
+            <span>I am a donor resident in India, or I have written to the Foundation and received approval before donating from abroad. *</span>
+          </label>
+
+          <div id="form-msg" class="notice" hidden></div>
+          <div>
+            <button type="submit" class="button button-gold full-btn" id="donate-submit">Continue to payment →</button>
+          </div>
+          <p class="field-hint">No card details are collected on this website. You will be shown bank transfer / UPI details; a hosted payment option will be added later.</p>
+        </form>
+      </section>
+      <section class="card" id="payment-step" hidden>
+        <h2>Complete your donation</h2>
+        <div id="payment-summary" class="bank-block"></div>
+        <div id="payment-instructions" class="bank-block" style="margin-top:14px"></div>
+        <div id="payment-status" class="notice" style="margin-top:14px"></div>
+
+        <form id="bank-report-form" class="jd-form" style="margin-top:16px">
+          <h3 style="margin:0;color:var(--purple-dark);font-size:1.05rem">Already transferred? Tell us the reference</h3>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="bank_utr">UTR / transaction reference *</label>
+              <input id="bank_utr" name="bank_utr" required maxlength="64" placeholder="e.g. HDFC000123456789">
+            </div>
+            <div class="field-group">
+              <label for="bank_transfer_date">Transfer date *</label>
+              <input id="bank_transfer_date" name="bank_transfer_date" type="date" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="bank_note">Anything we should know? (optional)</label>
+            <input id="bank_note" name="bank_note" maxlength="200">
+          </div>
+          <div id="bank-msg" class="notice" hidden></div>
+          <div><button type="submit" class="button button-outline full-btn" id="bank-submit">Submit transfer details →</button></div>
+        </form>
+
+        <p class="field-hint" style="margin-top:14px">
+          Keep this private status link to check progress:
+          <a id="status-link" href="status.html">View donation status</a>
+        </p>
+      </section>
+
+      <section class="card" id="faq">
+        <h2>Questions donors ask</h2>
+        <p><strong>When will I get my 80G receipt?</strong> After your transfer is matched to our bank account and verified by our accounts team, the 80G receipt is emailed to you and can also be viewed here.</p>
+        <p><strong>Do you accept foreign donations?</strong> Not yet. The Foundation must obtain prior Government permission before accepting donations from outside India. Please write to <a href="mailto:chief@jodidaar.in">chief@jodidaar.in</a> first.</p>
+        <p><strong>Is my PAN safe?</strong> PAN is stored encrypted in our database and only ever displayed in masked form (for example, <em>XXXXX1234F</em>) on receipts.</p>
+        <p><strong>Can I donate by bank transfer?</strong> Yes — bank transfer and UPI details are shown at the payment step. Always quote the reference we give you.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="suggestion-widget" class="suggest-shell"></div>
+
+  <footer class="site-footer">
+    <div class="container former-name"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
+    <div class="container" style="padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
+      <span>© 2026 Jodidaar Youth Foundation · Section 8 non-profit · CIN U88900UP2025NPL229680</span>
+      <span>Questions? <a href="mailto:chief@jodidaar.in">chief@jodidaar.in</a></span>
+    </div>
+  </footer>
+
+  <script src="donate.js"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>

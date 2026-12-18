@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Donation status · Jodidaar Youth Foundation</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/jodidaar-mark.webp" alt="" width="512" height="438">
+        <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation"><a href="index.html">Donate</a><a href="https://jodidaar.in/" rel="noopener">Foundation home</a></nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:760px">
+    <div class="card">
+      <h1 style="font-size:1.7rem">Donation status</h1>
+      <div id="status-msg" class="notice">Loading your donation…</div>
+      <div id="status-body" hidden>
+        <table class="receipt">
+          <tr><th>Reference</th><td id="s-ref">—</td></tr>
+          <tr><th>Donor name</th><td id="s-name">—</td></tr>
+          <tr><th>Amount</th><td id="s-amount">—</td></tr>
+          <tr><th>Status</th><td id="s-status">—</td></tr>
+          <tr><th>Reported transfer reference</th><td id="s-utr">—</td></tr>
+          <tr><th>80G receipt</th><td id="s-receipt">Not issued yet</td></tr>
+        </table>
+        <p class="field-hint" id="s-next"></p>
+        <p><a class="button button-outline" href="index.html">Make another donation</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container former-name"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
+    <div class="container" style="padding-top:14px">© 2026 Jodidaar Youth Foundation · Questions? <a href="mailto:chief@jodidaar.in">chief@jodidaar.in</a></div>
+  </footer>
+
+  <script>
+  (function () {
+    const API = 'https://api01.gogie.com/api.php';
+    const token = (new URLSearchParams(location.search).get('token') || '').trim();
+    const msg = document.getElementById('status-msg');
+    const body = document.getElementById('status-body');
+
+    const labels = {
+      draft: 'Draft', awaiting_payment: 'Awaiting your payment', payment_reported: 'Transfer reported — awaiting verification',
+      payment_confirmed: 'Payment confirmed', reconciled: 'Bank reconciliation complete', approved: 'Approved for receipt',
+      receipt_issued: 'Receipt issued', failed: 'Did not complete', abandoned: 'Expired', cancelled: 'Cancelled',
+      refunded: 'Refunded', on_hold: 'On hold'
+    };
+
+    if (!token) {
+      msg.className = 'notice notice-err';
+      msg.textContent = 'No donation reference was supplied. Please use the private link shown after donating.';
+      return;
+    }
+
+    fetch(API + '?action=donation_intent_status&token=' + encodeURIComponent(token))
+      .then(r => r.json())
+      .then(d => {
+        if (!d.ok) {
+          msg.className = 'notice notice-err';
+          msg.textContent = d.message || 'We could not find that donation reference.';
+          return;
+        }
+        const it = d.intent || d;
+        msg.hidden = true; body.hidden = false;
+        document.getElementById('s-ref').textContent = it.reference || it.intent_id || '—';
+        document.getElementById('s-name').textContent = it.donor_name || '—';
+        document.getElementById('s-amount').textContent = '₹' + (it.amount_inr || '—');
+        document.getElementById('s-status').textContent = labels[it.status] || it.status || '—';
+        document.getElementById('s-utr').textContent = it.bank_utr || 'Not reported yet';
+        const rc = document.getElementById('s-receipt');
+        if (it.receipt_no) {
+          rc.innerHTML = '<a href="receipt.html?no=' + encodeURIComponent(it.receipt_no) + '">View your 80G receipt</a>';
+        }
+        document.getElementById('s-next').textContent =
+          it.status === 'receipt_issued'
+            ? 'Your 80G receipt has been issued and emailed to you.'
+            : 'Our accounts team verifies transfers against the bank account, then issues your 80G receipt by email.';
+      })
+      .catch(() => {
+        msg.className = 'notice notice-err';
+        msg.textContent = 'Connection problem — please try again.';
+      });
+  })();
+  </script>
+</body>
+</html>

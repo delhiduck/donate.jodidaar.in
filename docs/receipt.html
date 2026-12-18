@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Donation receipt · Jodidaar Youth Foundation</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/jodidaar-mark.webp" alt="" width="512" height="438">
+        <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation"><a href="index.html">Donate</a><a href="https://jodidaar.in/" rel="noopener">Foundation home</a></nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:820px">
+    <div class="card">
+      <h1 style="font-size:1.7rem">Donation receipt (Section 80G)</h1>
+      <div id="rc-msg" class="notice">Verifying receipt…</div>
+      <div id="rc-body" hidden>
+        <table class="receipt">
+          <tr><th>Receipt number</th><td id="r-no">—</td></tr>
+          <tr><th>Receipt date</th><td id="r-date">—</td></tr>
+          <tr><th>Donor name</th><td id="r-name">—</td></tr>
+          <tr><th>PAN (masked)</th><td id="r-pan">—</td></tr>
+          <tr><th>Address</th><td id="r-address">—</td></tr>
+          <tr><th>Donation amount</th><td id="r-amount">—</td></tr>
+          <tr><th>Amount in words</th><td id="r-words">—</td></tr>
+          <tr><th>Payment mode / reference</th><td id="r-mode">—</td></tr>
+          <tr><th>80G URN</th><td id="r-urn">—</td></tr>
+          <tr><th>Verification</th><td id="r-verify">—</td></tr>
+        </table>
+        <p class="field-hint">This receipt is issued by Jodidaar Youth Foundation, a Section 8 non-profit company (CIN U88900UP2025NPL229680), formerly Bircom Search and Rescue Foundation. 80G benefits are subject to the Income-tax Act, 1961 and rules in force.</p>
+        <p class="no-print"><button type="button" class="button button-gold" onclick="window.print()">Print / save as PDF</button></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container former-name"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
+    <div class="container" style="padding-top:14px">© 2026 Jodidaar Youth Foundation · <a href="mailto:chief@jodidaar.in">chief@jodidaar.in</a></div>
+  </footer>
+
+  <script>
+  (function () {
+    const API = 'https://api01.gogie.com/api.php';
+    const p = new URLSearchParams(location.search);
+    const no = (p.get('no') || '').trim();
+    const msg = document.getElementById('rc-msg');
+    const body = document.getElementById('rc-body');
+
+    if (!no) {
+      msg.className = 'notice notice-err';
+      msg.textContent = 'This receipt link is incomplete. Please use the link in your receipt email.';
+      return;
+    }
+
+    fetch(API + '?action=donation_verify_receipt&no=' + encodeURIComponent(no))
+      .then(r => r.json())
+      .then(d => {
+        if (!d.ok) {
+          msg.className = 'notice notice-err';
+          msg.textContent = d.message || 'This receipt could not be verified.';
+          return;
+        }
+        const r = d.receipt || d;
+        msg.hidden = true; body.hidden = false;
+        document.getElementById('r-no').textContent = r.receipt_no || '—';
+        document.getElementById('r-date').textContent = r.receipt_date || '—';
+        document.getElementById('r-name').textContent = r.donor_name || '—';
+        document.getElementById('r-pan').textContent = r.pan_masked || '—';
+        document.getElementById('r-address').textContent = r.address_text || '—';
+        document.getElementById('r-amount').textContent = '₹' + (r.amount_inr || '—');
+        document.getElementById('r-words').textContent = r.amount_words || '—';
+        document.getElementById('r-mode').textContent = (r.payment_mode || '—') + (r.payment_ref ? ' · ' + r.payment_ref : '');
+        document.getElementById('r-urn').textContent = r.urn_80g || '—';
+        document.getElementById('r-verify').textContent = 'Verified against the Foundation records ✔';
+      })
+      .catch(() => {
+        msg.className = 'notice notice-err';
+        msg.textContent = 'Connection problem — please try again.';
+      });
+  })();
+  </script>
+</body>
+</html>
